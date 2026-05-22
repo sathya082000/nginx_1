@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>TELUGU SUPERSTARS | Vibrant Heroes Gallery</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+      background: radial-gradient(ellipse at 10% 20%, #0a0a2a 0%, #1a1a4e 40%, #2d1b4e 100%);
+      min-height: 100vh;
+      color: #f0f3ff;
+      overflow-x: hidden;
+    }
+
+    /* animated background layers */
+    .hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 80, 120, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(80, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 200, 80, 0.12) 0%, transparent 50%);
+      pointer-events: none;
+      animation: slowDrift 25s ease infinite alternate;
+    }
+
+    @keyframes slowDrift {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.7; }
+      100% { transform: scale(1.05) translate(1%, 1%); opacity: 1; }
+    }
+
+    /* floating colorful orbs */
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.25;
+      z-index: 0;
+      animation: floatOrb 20s infinite alternate ease-in-out;
+    }
+    .orb1 { width: 50vw; height: 50vw; background: #ff4d8c; top: -20vh; left: -15vw; animation-duration: 25s; }
+    .orb2 { width: 40vw; height: 40vw; background: #3b82f6; bottom: -15vh; right: -10vw; animation-duration: 30s; }
+    .orb3 { width: 35vw; height: 35vw; background: #fbbf24; top: 50vh; right: 25vw; animation-duration: 22s; filter: blur(80px); }
+    .orb4 { width: 45vw; height: 45vw; background: #a855f7; bottom: 10vh; left: 10vw; animation-duration: 28s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4%, 6%) scale(1.12); }
+    }
+
+    /* main container */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 3rem;
+    }
+
+    /* glassmorphism header */
+    .hero-header {
+      background: rgba(15, 20, 45, 0.55);
+      backdrop-filter: blur(18px);
+      border-radius: 2.5rem;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(255, 200, 100, 0.5);
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(95deg, #FF8C42, #FF3B6F, #C084FC);
+      padding: 0.4rem 1.5rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347, #FF6B6B, #C084FC, #4CC9F0);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 8s linear infinite;
+      letter-spacing: -0.02em;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subhead {
+      font-size: 1.15rem;
+      margin-top: 0.8rem;
+      color: #cbd5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+
+    /* stats dashboard */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: rgba(25, 30, 65, 0.65);
+      backdrop-filter: blur(10px);
+      border-radius: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 3px solid #FFB347;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .stat-card:hover { transform: translateY(-4px); background: rgba(35, 40, 80, 0.75); }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #FFD966, #FF8C42);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* heroes grid */
+    .heroes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-card {
+      background: rgba(20, 25, 55, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(255, 180, 100, 0.4);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 40px -18px rgba(0,0,0,0.6);
+      border-color: rgba(255, 200, 100, 0.8);
+    }
+
+    /* hero image frame - clean, no black background */
+    .hero-image-frame {
+      height: 300px;
+      background: linear-gradient(135deg, rgba(255,180,100,0.15), rgba(200,100,255,0.15));
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 2px solid rgba(255, 180, 100, 0.5);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-card:hover .hero-photo {
+      transform: scale(1.05);
+    }
+
+    .hero-icon-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 2rem;
+      z-index: 5;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,200,100,0.6);
+    }
+
+    .hero-info {
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 20, 45, 0.85);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-title {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .hero-fact {
+      font-size: 0.85rem;
+      color: #FFD966;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    .like-btn {
+      margin-top: 1rem;
+      background: rgba(255, 180, 70, 0.25);
+      border: 1px solid #FFB347;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: 0.15s;
+      color: white;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .like-btn:hover { background: #FFB347; color: #1a1a2e; transform: scale(1.05); }
+
+    /* interactive zone */
+    .interactive-zone {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(20px);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(255, 215, 100, 0.5);
+    }
+
+    .zone-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .color-lab {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .swatch-pack {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 50px;
+      height: 50px;
+      border-radius: 30px;
+      cursor: pointer;
+      border: 2px solid white;
+      transition: 0.1s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .swatch:hover { transform: scale(1.12); }
+
+    .mood-selector {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .mood-tag {
+      background: rgba(255,200,100,0.2);
+      padding: 0.5rem 1.2rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: 0.1s;
+      font-weight: 700;
+    }
+
+    .mood-tag:hover { background: #FFB347; color: #1a1a2e; transform: scale(1.02); }
+
+    .quote-carousel {
+      margin-top: 1.5rem;
+      text-align: center;
+      padding: 1.2rem;
+      background: rgba(0,0,0,0.3);
+      border-radius: 1.5rem;
+    }
+
+    .quote-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #FFE6B0;
+      font-weight: 600;
+    }
+
+    .tribute-section {
+      margin-top: 2rem;
+      background: linear-gradient(95deg, rgba(255,140,66,0.1), rgba(192,132,252,0.1));
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px dashed rgba(255,180,80,0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      .app-container { padding: 1rem; }
+      h1 { font-size: 2rem; }
+      .hero-header { padding: 1.2rem; }
+      .hero-image-frame { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+<div class="hero-bg"></div>
+<div class="floating-orb orb1"></div>
+<div class="floating-orb orb2"></div>
+<div class="floating-orb orb3"></div>
+<div class="floating-orb orb4"></div>
+
+<div class="app-container">
+  <!-- HEADER -->
+  <div class="hero-header">
+    <div class="badge">⭐ TELUGU CINEMA PRIDE ⭐</div>
+    <h1>🔥 TELUGU SUPERSTARS 🔥</h1>
+    <div class="subhead">
+      <span>🎬 LEGENDARY HEROES</span>
+      <span>🌈 VIBRANT LEGACY</span>
+      <span>💥 MEGA POWER</span>
+    </div>
+  </div>
+
+  <!-- STATS DASHBOARD -->
+  <div class="stats-row">
+    <div class="stat-card" id="totalLikesStat">
+      <div class="stat-number" id="totalLikesCount">0</div>
+      <div class="stat-label">❤️ TOTAL FAN HEARTS</div>
+    </div>
+    <div class="stat-card" id="activeHeroesStat">
+      <div class="stat-number" id="activeHeroesCount">6</div>
+      <div class="stat-label">🎭 ICONIC HEROES</div>
+    </div>
+    <div class="stat-card" id="currentVibeStat">
+      <div class="stat-number" id="currentVibe">🌈</div>
+      <div class="stat-label">🎨 CURRENT VIBE</div>
+    </div>
+    <div class="stat-card" id="interactionStat">
+      <div class="stat-number" id="totalInteractions">0</div>
+      <div class="stat-label">✨ TOTAL INTERACTIONS</div>
+    </div>
+  </div>
+
+  <!-- HEROES GRID WITH YOUR PHOTOS -->
+  <div class="heroes-grid" id="heroesGrid">
+    
+    <!-- 1. ALLU ARJUN -->
+    <div class="hero-card" data-hero="ALLU ARJUN">
+      <div class="hero-image-frame">
+        <img class="hero-photo" src="https://i.pinimg.com/736x/e4/92/82/e49282c8fb2af6114a4b22feb58a9149.jpg" alt="Allu Arjun">
+        <div class="hero-icon-badge">💃</div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-name">ALLU ARJUN</div>
+        <div class="hero-title">STYLISH STAR | ICONIC DANCER</div>
+        <div class="hero-fact">🕺 "PUSHPA: THE RULE" | NATIONAL AWARD WINNER</div>
+        <div class="like-btn" data-hero-id="allu">❤️ LIKE <span class="like-count" id="like-allu">0</span></div>
+      </div>
+    </div>
+
+    <!-- 2. PRABHAS -->
+    <div class="hero-card" data-hero="PRABHAS">
+      <div class="hero-image-frame">
+        <img class="hero-photo" src="https://i.pinimg.com/736x/8e/e1/c3/8ee1c386cb72102579da267e7f5d2893.jpg" alt="Prabhas">
+        <div class="hero-icon-badge">🌊</div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-name">PRABHAS</div>
+        <div class="hero-title">REBEL STAR | PAN INDIA ICON</div>
+        <div class="hero-fact">⚔️ "BAHUBALI" | "SALAAR" | GLOBAL SUPERSTAR</div>
+        <div class="like-btn" data-hero-id="prabhas">❤️ LIKE <span class="like-count" id="like-prabhas">0</span></div>
+      </div>
+    </div>
+
+    <!-- 3. NTR JR -->
+    <div class="hero-card" data-hero="NTR JR">
+      <div class="hero-image-frame">
+        <img class="hero-photo" src="https://i.pinimg.com/736x/14/8d/dd/148ddd6e0904131c0513e1b7e2ceffe9.jpg" alt="NTR Jr">
+        <div class="hero-icon-badge">🐅</div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-name">NTR JR</div>
+        <div class="hero-title">YOUNG TIGER | GLOBAL ICON</div>
+        <div class="hero-fact">🎭 "RRR" - GLOBAL PHENOMENON | GOLDEN GLOBE WINNER</div>
+        <div class="like-btn" data-hero-id="ntr">❤️ LIKE <span class="like-count" id="like-ntr">0</span></div>
+      </div>
+    </div>
+
+    <!-- 4. RAM CHARAN -->
+    <div class="hero-card" data-hero="RAM CHARAN">
+      <div class="hero-image-frame">
+        <img class="hero-photo" src="https://i.pinimg.com/1200x/cc/a7/0e/cca70e5e3b5537eaec0db493b1674fd3.jpg" alt="Ram Charan">
+        <div class="hero-icon-badge">🔥</div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-name">RAM CHARAN</div>
+        <div class="hero-title">MEGA POWER STAR | GLOBAL STAR</div>
+        <div class="hero-fact">🏆 "RRR" - OSCAR WINNER | "RANGASTHALAM"</div>
+        <div class="like-btn" data-hero-id="ramcharan">❤️ LIKE <span class="like-count" id="like-ramcharan">0</span></div>
+      </div>
+    </div>
+
+    <!-- 5. CHIRANJEEVI -->
+    <div class="hero-card" data-hero="CHIRANJEEVI">
+      <div class="hero-image-frame">
+        <img class="hero-photo" src="https://i.pinimg.com/736x/cc/17/55/cc1755de1af93143728df3713fe0acac.jpg" alt="Chiranjeevi">
+        <div class="hero-icon-badge">👑</div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-name">CHIRANJEEVI</div>
+        <div class="hero-title">MEGA STAR | 150+ FILMS</div>
+        <div class="hero-fact">⚡ "THE MEGASTAR" | PADMA BHUSHAN AWARDEE</div>
+        <div class="like-btn" data-hero-id="chiru">❤️ LIKE <span class="like-count" id="like-chiru">0</span></div>
+      </div>
+    </div>
+
+    <!-- 6. PAWAN KALYAN -->
+    <div class="hero-card" data-hero="PAWAN KALYAN">
+      <div class="hero-image-frame">
+        <img class="hero-photo" src="https://i.pinimg.com/736x/98/df/69/98df6933f464a94671a31d712126dbec.jpg" alt="Pawan Kalyan">
+        <div class="hero-icon-badge">⚡</div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-name">PAWAN KALYAN</div>
+        <div class="hero-title">POWER STAR | PHILANTHROPIST</div>
+        <div class="hero-fact">🔥 "THE UNCONVENTIONAL SUPERSTAR" | "BHEEMLA NAYAK"</div>
+        <div class="like-btn" data-hero-id="pawan">❤️ LIKE <span class="like-count" id="like-pawan">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE ZONE -->
+  <div class="interactive-zone">
+    <div class="zone-title">🎨 CHROMA EXPRESS | TELUGU HONOR</div>
+    <div class="color-lab">
+      <div class="swatch-pack" id="colorSwatches">
+        <div class="swatch" style="background: #FF4D6D;" data-color="#FF4D6D"></div>
+        <div class="swatch" style="background: #F4D03F;" data-color="#F4D03F"></div>
+        <div class="swatch" style="background: #2ECC71;" data-color="#2ECC71"></div>
+        <div class="swatch" style="background: #9B59B6;" data-color="#9B59B6"></div>
+        <div class="swatch" style="background: #3498DB;" data-color="#3498DB"></div>
+        <div class="swatch" style="background: #E67E22;" data-color="#E67E22"></div>
+      </div>
+      <div class="mood-selector" id="moodSelector">
+        <div class="mood-tag" data-mood="🎬 BLOCKBUSTER">🎬 BLOCKBUSTER</div>
+        <div class="mood-tag" data-mood="💥 MASS BEAT">💥 MASS BEAT</div>
+        <div class="mood-tag" data-mood="🎭 CLASSIC VIBE">🎭 CLASSIC VIBE</div>
+        <div class="mood-tag" data-mood="🌈 COLORFUL RAGE">🌈 COLORFUL RAGE</div>
+      </div>
+    </div>
+    <div class="quote-carousel" id="quoteBox">
+      <div class="quote-text" id="dynamicQuote">"TELUGU CINEMA IS A WORLD OF COLORS — LEGENDARY HEROES, ETERNAL GLORY!"</div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+      <button id="randomQuoteBtn" style="background: #FFB347; border: none; padding: 0.5rem 1.2rem; border-radius: 2rem; font-weight: bold; cursor: pointer;">✨ NEW TRIBUTE QUOTE</button>
+      <button id="resetAllLikesBtn" style="background: rgba(255,100,100,0.5); border: none; padding: 0.5rem 1.2rem; border-radius: 2rem; cursor: pointer; font-weight: bold;">🔄 RESET FAN HEARTS</button>
+    </div>
+  </div>
+
+  <!-- TRIBUTE SECTION -->
+  <div class="tribute-section">
+    <p style="font-size: 1.1rem; font-weight: 700;">🌟 EVERY HERO IS A COLOR — EVERY COLOR IS AN EMOTION 🌟</p>
+    <p style="margin-top: 0.5rem; font-weight: 600;">"CELEBRATING THE VIBRANT LEGACY OF TELUGU CINEMA'S LEGENDARY HEROES — THEIR ENERGY, STYLE, AND EVERLASTING IMPACT."</p>
+    <div style="margin-top: 0.8rem; font-size: 0.9rem; font-weight: 600;">✨ CLICK ON ANY HERO CARD OR LIKE BUTTON TO FEEL THE MAGIC ✨</div>
+  </div>
+
+  <footer>
+    ⚡ TELUGU HEROES HALL OF FAME - VIBRANT STATIC NGINX APP ⚡<br>
+    CELEBRATING TOLLYWOOD LEGENDS | COLORFUL UI | PURE TELUGU PRIDE 💛❤️
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // HERO LIKES DATA
+    let heroLikes = {
+      allu: 0,
+      prabhas: 0,
+      ntr: 0,
+      ramcharan: 0,
+      chiru: 0,
+      pawan: 0
+    };
+    
+    let totalInteractions = 0;
+    let currentMood = "🌈 BLOCKBUSTER ENERGY";
+    
+    // DOM ELEMENTS
+    const totalLikesSpan = document.getElementById('totalLikesCount');
+    const totalInteractionsSpan = document.getElementById('totalInteractions');
+    const currentVibeSpan = document.getElementById('currentVibe');
+    const dynamicQuoteSpan = document.getElementById('dynamicQuote');
+    
+    // QUOTES IN BOLD ENGLISH
+    const quotes = [
+      "🎬 'ALLU ARJUN: THE STYLISH STAR WHO REDEFINED COOL' — PUSHPA MANIA!",
+      "🌊 'PRABHAS: THE REBEL STAR WHO CONQUERED THE WORLD WITH BAHUBALI'",
+      "🐅 'NTR JR: THE YOUNG TIGER WITH RAW POWER AND GLOBAL IMPACT'",
+      "🔥 'RAM CHARAN: MEGA POWER STAR AND OSCAR PRIDE OF INDIA'",
+      "👑 'CHIRANJEEVI: THE MEGASTAR — 150+ FILMS AND ETERNAL LEGACY'",
+      "⚡ 'PAWAN KALYAN: POWER STAR — THE UNCONVENTIONAL SUPERSTAR'",
+      "💥 'TELUGU CINEMA IS A FESTIVAL OF COLORS — EVERY HERO A RAINBOW'",
+      "🎭 'FROM CHIRANJEEVI TO RAM CHARAN: THE DYNASTY OF EXCELLENCE'",
+      "🌈 'TOLLYWOOD: WHERE STORIES COME ALIVE WITH VIBRANT ENERGY'",
+      "⭐ 'SIX LEGENDS, ONE INDUSTRY — THE PRIDE OF TELUGU CINEMA'"
+    ];
+    
+    function updateTotalLikes() {
+      let total = Object.values(heroLikes).reduce((a,b) => a+b, 0);
+      totalLikesSpan.innerText = total;
+    }
+    
+    function updateLikeUI() {
+      document.getElementById('like-allu').innerText = heroLikes.allu;
+      document.getElementById('like-prabhas').innerText = heroLikes.prabhas;
+      document.getElementById('like-ntr').innerText = heroLikes.ntr;
+      document.getElementById('like-ramcharan').innerText = heroLikes.ramcharan;
+      document.getElementById('like-chiru').innerText = heroLikes.chiru;
+      document.getElementById('like-pawan').innerText = heroLikes.pawan;
+      updateTotalLikes();
+    }
+    
+    function addInteraction(amount = 1) {
+      totalInteractions += amount;
+      totalInteractionsSpan.innerText = totalInteractions;
+    }
+    
+    function likeHero(heroId) {
+      if (heroLikes.hasOwnProperty(heroId)) {
+        heroLikes[heroId]++;
+        updateLikeUI();
+        addInteraction(1);
+        showTemporaryFeedback(`❤️ +1 LOVE FOR ${getHeroName(heroId).toUpperCase()}!`);
+        currentVibeSpan.innerText = "❤️‍🔥 FAN LOVE!";
+        setTimeout(() => { if(currentVibeSpan) currentVibeSpan.innerText = currentMood; }, 1500);
+      }
+    }
+    
+    function getHeroName(heroId) {
+      const names = { 
+        allu: 'ALLU ARJUN', 
+        prabhas: 'PRABHAS', 
+        ntr: 'NTR JR', 
+        ramcharan: 'RAM CHARAN', 
+        chiru: 'CHIRANJEEVI', 
+        pawan: 'PAWAN KALYAN' 
+      };
+      return names[heroId] || 'HERO';
+    }
+    
+    function resetAllLikes() {
+      heroLikes = { allu: 0, prabhas: 0, ntr: 0, ramcharan: 0, chiru: 0, pawan: 0 };
+      updateLikeUI();
+      addInteraction(1);
+      showTemporaryFeedback('🔄 ALL FAN HEARTS RESET! SHOW LOVE AGAIN 💖');
+    }
+    
+    function showTemporaryFeedback(msg) {
+      const original = dynamicQuoteSpan.innerText;
+      dynamicQuoteSpan.innerText = `✨ ${msg} ✨`;
+      setTimeout(() => {
+        if(dynamicQuoteSpan) dynamicQuoteSpan.innerText = original;
+      }, 1800);
+    }
+    
+    // COLOR THEMING
+    function applyAccentColor(hex) {
+      const cards = document.querySelectorAll('.hero-card');
+      cards.forEach(card => {
+        card.style.borderColor = `${hex}aa`;
+        card.style.boxShadow = `0 10px 25px -12px rgba(0,0,0,0.4), 0 0 0 1px ${hex}40 inset`;
+      });
+      const statCards = document.querySelectorAll('.stat-card');
+      statCards.forEach(stat => { stat.style.borderBottomColor = hex; });
+      const interactiveZone = document.querySelector('.interactive-zone');
+      if(interactiveZone) interactiveZone.style.borderColor = `${hex}99`;
+      const header = document.querySelector('.hero-header');
+      if(header) header.style.borderColor = `${hex}80`;
+      showTemporaryFeedback(`🎨 ACCENT CHANGED TO ${hex.toUpperCase()} — TELUGU PRIDE SHINES!`);
+      addInteraction(1);
+      currentVibeSpan.innerText = "🎨 COLORFUL!";
+      setTimeout(() => { if(currentVibeSpan) currentVibeSpan.innerText = currentMood; }, 1500);
+    }
+    
+    function setMood(mood) {
+      currentMood = mood;
+      currentVibeSpan.innerText = mood;
+      showTemporaryFeedback(`${mood} MODE ACTIVATED! 🔥`);
+      addInteraction(1);
+    }
+    
+    function randomQuote() {
+      const randomIdx = Math.floor(Math.random() * quotes.length);
+      dynamicQuoteSpan.innerText = quotes[randomIdx];
+      addInteraction(1);
+    }
+    
+    // EVENT LISTENERS
+    function attachHeroLikeEvents() {
+      const likeBtns = document.querySelectorAll('.like-btn');
+      likeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const heroId = btn.getAttribute('data-hero-id');
+          if(heroId) likeHero(heroId);
+        });
+      });
+      
+      const heroCards = document.querySelectorAll('.hero-card');
+      heroCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          if(e.target.classList.contains('like-btn') || e.target.closest('.like-btn')) return;
+          const heroName = card.getAttribute('data-hero');
+          showTemporaryFeedback(`🎭 ${heroName} — LEGEND OF TELUGU CINEMA!`);
+          addInteraction(1);
+        });
+      });
+    }
+    
+    // COLOR SWATCHES
+    const swatches = document.querySelectorAll('.swatch');
+    swatches.forEach(sw => {
+      sw.addEventListener('click', () => {
+        const color = sw.getAttribute('data-color');
+        if(color) applyAccentColor(color);
+      });
+    });
+    
+    // MOOD SELECTOR
+    const moodTags = document.querySelectorAll('.mood-tag');
+    moodTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        const mood = tag.getAttribute('data-mood');
+        if(mood) setMood(mood);
+      });
+    });
+    
+    // BUTTONS
+    document.getElementById('randomQuoteBtn').addEventListener('click', randomQuote);
+    document.getElementById('resetAllLikesBtn').addEventListener('click', resetAllLikes);
+    
+    // STAT CARD INTERACTIONS
+    document.getElementById('totalLikesStat').addEventListener('click', () => { showTemporaryFeedback(`❤️ TOTAL FAN HEARTS: ${Object.values(heroLikes).reduce((a,b)=>a+b,0)}`); addInteraction(1); });
+    document.getElementById('activeHeroesStat').addEventListener('click', () => { showTemporaryFeedback(`🎭 6 MEGA HEROES - PRIDE OF TOLLYWOOD!`); addInteraction(1); });
+    document.getElementById('currentVibeStat').addEventListener('click', () => { showTemporaryFeedback(`🎨 CURRENT VIBE: ${currentMood}`); addInteraction(1); });
+    document.getElementById('interactionStat').addEventListener('click', () => { showTemporaryFeedback(`✨ TOTAL MAGICAL INTERACTIONS: ${totalInteractions}`); addInteraction(1); });
+    
+    // INITIALIZATION
+    updateLikeUI();
+    addInteraction(0);
+    currentVibeSpan.innerText = "🌈 VIBRANT TRIBUTE";
+    currentMood = "🌈 VIBRANT TRIBUTE";
+    attachHeroLikeEvents();
+    applyAccentColor('#FFB347');
+    randomQuote();
+  })();
+</script>
+</body>
+</html>
